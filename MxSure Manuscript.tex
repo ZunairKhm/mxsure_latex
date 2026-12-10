@@ -1,4 +1,5 @@
 \documentclass[times, twoside]{zHenriquesLab-StyleBioRxiv}
+\renewcommand{}
 \usepackage{blindtext}
 \usepackage{graphicx} % Include figure files
 \usepackage{dcolumn} % Align table columns on decimal point
@@ -6,7 +7,9 @@
 \usepackage{bm} % bold math
  \usepackage{booktabs}
 \usepackage{float} % Figure positioning
-\usepackage{hyperref}
+% \usepackage{hyperref} % already loaded by the class
+\usepackage{xr-hyper}   % or \usepackage{xr} if you don't use hyperref
+\externaldocument{supplement}
 %---------------------------------------------------------
 % Macros from Alex
 \newcommand{\GammaDist}[2]{\text{Gamma}\left(#1,#2\right)}
@@ -118,7 +121,7 @@ We additionally implement a version of the date randomisation test that is commo
 Importantly, unlike other similar algorithms, the likelihood-based framework of \emph{MxSure} enables a likelihood-ratio test (LR test) to be performed to distinguish strain persistence within the host from strain replacement.
 
 \begin{figure*}[h]
-\includegraphics[width=\textwidth]{figure1.png}
+\includegraphics[width=\textwidth]{figure1.pdf}
 \caption{Schematic outlining \emph{MxSure}'s inputs, methods, and outputs. The main dataset that \emph{MxSure} functions on is a `mixed' dataset, containing pairwise SNP comparisons from related (evolution) or unrelated (strain replacement) pairs of samples. This could be produced from a longitudinal study of individuals or a transmission setting. In addition to the mixed dataset, a distant dataset of unrelated samples is required, ideally comparing geographically separated sample pairs. A distribution of unrelated SNP distances is fit to the distant dataset before fitting the full mixture distribution to the mixed dataset which considers the time between sample pairs and alignment length. This process allows us to estimate species substitution rates, appropriate SNP thresholds, and the evaluation of persistence of species over time.}
 \label{schematic_figure}
 \end{figure*}
@@ -138,7 +141,7 @@ The estimated substitution rate can be used to determine a SNP threshold for dis
 As \emph{MxSure} explicitly models the evolutionary rate using a likelihood-based framework, this further allows for the estimation of pneumococcal strain persistence within the infants via a likelihood-ratio test. Figure \ref{chaguza_figure}A shows a histogram indicating the number of pairwise within-host relationships that were assessed to be persistent via a  likelihood ratio test between the `unrelated' and `related' components of the mixture distribution. Here, blue (LR < 1) indicates strain replacement, while orange indicates the expected counts of strain persistence (LR > 1) versus the time difference between the respective samples. \ref{chaguza_figure}B displays the estimated carriage events and sampling times of six representative infants from this study. Focusing on samples before 27 weeks (during biweekly sampling) led to an estimated mean carriage duration of 33.5 days (95\% CI: 28.3, 38.8) from 326 individual carriage events. This is consistent with a previous estimate of pneumococcal carriage duration from the same dataset using serotype-defined carriage events, 38.0 days (95\% CI: 35.5, 40.6) \cite{chaguza_carriage_2021}. This highlights the utility of \emph{MxSure} for analysing strain persistence beyond substitution rate estimation.
 
 \begin{figure*}[h]
-\includegraphics[width=\textwidth]{figure2.png}
+\includegraphics[width=\textwidth]{figure2.pdf}
 \caption{A) Histogram of the number of pairwise within-host comparisons from \textit{S. pneumoniae} samples against the difference in sampling time, from the Chaguza et al. dataset \cite{chaguza_withinhost_2020}. These are coloured as more likely to be related than unrelated in orange and less likely in blue as determined using \emph{MxSure}'s fitted models using a likelihood ratio. B) Ages at which \textit{S. pneumoniae} was found, in six example individuals in the dataset. Samples that are related to each other, determined using the \emph{MxSure}'s fitted models and a likelihood ratio, are connected and coloured in orange.}
 \label{chaguza_figure}
 \end{figure*}
@@ -187,14 +190,14 @@ Species &
 
 To assess whether \emph{MxSure} produces results robust to the underlying strain distance estimation algorithm we applied \emph{MxSure} to the outputs of other metagenomic distance estimation pipelines including StrainPhlAn \cite{truong_microbial_2017} and inStrain \cite{olm_instrain_2021}. StrainPhlAn considers a limited number of species specific marker genes, and therefore pairwise comparisons between samples only reflect SNPs within these marker genes. While this resulted in insufficient data to estimate within-host substitution rates for most species (Figure \ref{babybiome_strainphlan_rates}), \textit{Bifidobacterium longum} had an estimated substitution rate of 2.04 SNPs year\textsuperscript{-1} genome\textsuperscript{-1} (0.956, 3.66 SNPs year\textsuperscript{-1} genome\textsuperscript{-1}) which aligned with rate estimated using the output of TRACS (3.84 SNPs year\textsuperscript{-1} genome\textsuperscript{-1}). Importantly, under this approach \textit{B. infantis} was categorised as \textit{B. longum} due to StrainPhlAn having no specific marker genes to differentiate between these species. \cite{ennis_longitudinal_2024}. However, as \textit{B. infantis} had only 14 longitudinal comparisons when analysed with TRACS, it is unlikely that this biased this estimate substantially. 
 
-Due to the greater computational demand of running inStrain, we considered a subset of species including \textit{E. coli}, \textit{E. faecalis}, and \textit{B. longum}. All longitudinal infant pairs and a random sample of 25\% of the unrelated infant pairs that were found to have these species were included. inStrain was then run on default settings for these pairs. The SNP distances retrieved were generally smaller when compared to TRACS as inStrain is generally a more conservative algorithm \cite{tonkin-hill_strainlevel_2026}. While the smaller number of data points led to wider confidence intervals (Figure \ref{babybiome_instrain_rates}), the point estimates for \textit{E. faecalis} and \textit{E. coli} were similar to those found in the literature. The estimated substitution rate for \textit{B. longum} was higher than the TRACS-based estimate, potentially due to inflated inStrain pairwise distances, which can occur when the reference database genome diverges substantially from the strain being analysed\cite{tonkin-hill_strainlevel_2026}.
+Due to the greater computational demand of running inStrain, we considered a subset of species including \textit{E. coli}, \textit{E. faecalis}, and \textit{B. longum}. All longitudinal infant pairs and a random sample of 25\% of the unrelated infant pairs that were found to have these species were included. inStrain was then run on default settings for these pairs. The SNP distances retrieved were generally smaller when compared to TRACS as inStrain is generally a more conservative algorithm \cite{tonkin-hill_strainlevel_2026}. While the smaller number of data points led to wider confidence intervals (Figure \ref{babybiome_instrain_rates}), the point estimates for \textit{E. faecalis} and \textit{E. coli} were similar to those found in the literature. The estimated substitution rate for \textit{B. longum} was higher than the TRACS-based estimate, potentially due to inflated inStrain pairwise distances, which can occur when the reference database genome diverges substantially from the strain being analysed \cite{tonkin-hill_strainlevel_2026}.
 
 \subsubsection*{\emph{MxSure} produces more reliable SNP thresholds for metagenomics transmission studies than alternative methods}
 
 We next considered how common methods for inferring transmission SNP thresholds in metagenomic studies differ to those based on the \emph{MxSure} evolutionary model. Similar to the pneumococcal analysis, we inferred a SNP threshold based on the 95th percentile of the likely number of substitutions within a year according to the estimated within-host substitution rate. This was compared to both the Youden method and a fixed ANI threshold of 99.99\% (see methods). In almost all cases (13/14 of the species that passed the date randomisation test) the \emph{MxSure} thresholds had a lower false positive rate than the Youden and ANI thresholds (Figure \ref{babybiome_figure}B). For some species, the ANI threshold led to sizeable false positive rates (up to 46\%) reflecting the challenges with using a fixed threshold across multiple species with distinct evolutionary dynamics. Similarly, Youden and fixed ANI thresholds cannot be readily generalised to other studies besides the one used to estimate the threshold, demonstrating the utility of the \emph{MxSure} method beyond outperforming these alternative methods.
 
 \begin{figure*}[h]
-\includegraphics[width=\textwidth]{figure3.png}
+\includegraphics[width=\textwidth]{figure3.pdf}
 \caption{A) \emph{MxSure} substitution rate estimates and 95\% CIs for 14 species in the Baby Biome dataset (pairwise SNP comparisons produced from TRACS) that passed the date randomisation test indicating they had measurable time signal within the data. Error bars that extend beyond the bounds of the graph had lower bounds of the CIs equal to 0. Species are ordered from most to least longitudinal data and coloured by phylum. B) Estimated false positive rates of the SNP thresholds produced from the Youden method (blue), \emph{MxSure} (green), and a 99.99\% average nucleotide identity threshold (red) for the 14 species from the TRACS-compared Baby Biome dataset that passed the date randomisation test. These were estimated by assessing the proportion of the distant dataset, pairwise SNP comparisons of these species from infants in different hospitals, which is unlikely to contain any shared strains. }
 \label{babybiome_figure}
 \end{figure*}
@@ -207,15 +210,15 @@ To assess whether \emph{MxSure} can accurately infer substitution rates across d
 The ability of \emph{MxSure} to estimate accurate substitution rates was assessed across a range of substitution rates and contamination proportions with 100 simulations for each parameter combination. As expected, error in the estimated substitution rate decreased with increasing substitution rates and reduced contamination in the `mixed' set (Figure \ref{simulation_ci_snpdist}). The number of simulations with 95\% Confidence Intervals that overlapped with the true estimate also increased and the number erroneously failing the date randomisation test decreased with increasing substitution rates and reduced contamination. No simulations failed the randomisation test at substitution rates of 5 and 10 SNPs/year (Figure \ref{simulation_ci_snpdist}). 
 
 \begin{figure*}[h]
-\includegraphics[width=\textwidth]{figure4.png}
+\includegraphics[width=\textwidth]{figure4.pdf}
 \caption{Results of SNP distance-based simulation analysis for substitution rates 1, 5, and 10 SNPs/year with 0.5, 0.7, and 0.9 proportion of related data. Plots on the left show the error rate comparing \emph{MxSure} estimates to the true rate for 100 simulations at each parameter combination. The middle left plots show the proportion of simulations from which \emph{MxSure} estimated a 95\% confidence intervals that overlapped with the true rate for each parameter combination simulated. Plots on the middle right show false positive rates for thresholds produced from \emph{MxSure}, the Youden method, and a 99.99\% ANI threshold on these simulations. \emph{MxSure} thresholds from simulations that do not pass the date randomisation test are excluded. Plots on the right show an example of the datasets simulated with proportion of related data equal to 0.5 for each rate with related SNP distances in green and unrelated in orange.}
 \label{simulation_ci_snpdist}
 \end{figure*}
 
-We also estimated SNP thresholds from the inferred substitution rates allowing for two years of evolutionary time. These thresholds were then compared with both the Youden index method and a 99.99\% ANI threshold for distinguishing strains between the simulated mixed and distant datasets as is common in many metagenomic studies. In these simulations we assumed a genome size of 4Mb for the 1 SNP/year simulation, similar to \textit{Mycobacterium tuberculosis} \cite{cole_deciphering_1998}, and 2Mb for 5 and 10 SNPs/year, similar to \textit{Streptococcus pneumoniae }\cite{santoro_genomics_2019} and \textit{Helicobacter pylori} \cite{chaguza_withinhost_2020} respectively. Across the parameters simulated, \emph{MxSure} thresholds were substantially more specific than Youden thresholds especially at higher substitution rates and higher rates of contamination of the `mixed' data set. The Youden method's inability to handle higher levels of contamination in the `mixed' dataset is expected, as it is not based on an explicit evolutionary model and therefore lacks the information needed to account for such contamination. 99.99\% ANI thresholds performed poorly in all scenarios with the 1 SNP/year simulation leading to a 100\% false positive rate (Figure \ref{simulation_ci_snpdist}). All methods had high sensitivity (false negative rates below 5\%) across all simulated parameters (see Fig. \ref{simulation_ci_snpdist}. 
+We also estimated SNP thresholds from the inferred substitution rates allowing for two years of evolutionary time. These thresholds were then compared with both the Youden index method and a 99.99\% ANI threshold for distinguishing strains between the simulated mixed and distant datasets as is common in many metagenomic studies. In these simulations we assumed a genome size of 4Mb for the 1 SNP/year simulation, similar to \textit{Mycobacterium tuberculosis} \cite{cole_deciphering_1998}, and 2Mb for 5 and 10 SNPs/year, similar to \textit{Streptococcus pneumoniae }\cite{santoro_genomics_2019} and \textit{Helicobacter pylori} \cite{chaguza_withinhost_2020} respectively. Across the parameters simulated, \emph{MxSure} thresholds were substantially more specific than Youden thresholds especially at higher substitution rates and higher rates of contamination of the `mixed' data set. The Youden method's inability to handle higher levels of contamination in the `mixed' dataset is expected, as it is not based on an explicit evolutionary model and therefore lacks the information needed to account for such contamination. 99.99\% ANI thresholds performed poorly in all scenarios with the 1 SNP/year simulation leading to a 100\% false positive rate (Figure \ref{simulation_ci_snpdist}). All methods had high sensitivity (false negative rates below 5\%) across all simulated parameters (see Fig. \ref{simulation_ci_snpdist}). 
 
 % \begin{figure*}[h]
-% \includegraphics[width=\textwidth]{figure5.png}
+% \includegraphics[width=\textwidth]{figure5.pdf}
 % \caption{False positive rates for thresholds produced from \emph{MxSure}, the Youden method, and a 99.99\% ANI threshold for 100 SNP distance-based simulated datasets with either 1, 5, or 10 SNPs/year and proportions of related data equal to 0.5, 0.7, or 0.9. 100 simulated datasets were produced for each parameter. \emph{MxSure} thresholds from simulations that do not pass the date randomisation test are excluded with the number that do pass shown on the right.}
 % \label{simulation_thresh_snpdist}
 % \end{figure*}
@@ -259,7 +262,7 @@ For a given pair of samples, $S_1$ and $S_2$, with some SNP distance, $N$, and s
 We assume that $N_2$ has an expected value equal to the sum of $N_1$ and the product of the substitution rate ($\lambda$), genome size ($s$) and time ($t$). Figure \ref{schematic_divergence} outlines the parameters involved in this approach.
 
 \begin{figure}[h]
-\includegraphics[width=0.5\textwidth]{figure5.png}
+\includegraphics[width=0.5\textwidth]{figure5.pdf}
 \caption{Schematic representation of the \emph{MxSure} approach. $S_1$ and $S_2$ represent the pairs of samples of interest and their respective branch lengths (in SNPs), to their Most Recent Common Ancestor (MRCA), are denoted as $N_1$ and $N_2$. The total SNP distance between the samples is denoted $N$ and is equal to $N_1 + N_2$. We assume that $N_2$ is equal to the addition of $N_1$ and some function of the substitution rate, $ \lambda t s$ for a genome of length $s$, difference in sampling times $t$, and a substitution rate $\lambda$ in units of SNPs per time per site. }
 \label{schematic_divergence}
 \end{figure}
@@ -417,97 +420,97 @@ We also examined the affect of differing genome coverage by repeating the same s
 Finally, we assessed the effect of increasing genome clustering. To achieve this we followed the same phylogenetic-based simulation method but included a parameter (clustering) that determines the chance that every additional tip added to the simulation is added to a previous cluster of genomes. All comparisons between samples from the same cluster are included in the final dataset as related SNP comparisons. We simulated an increasing level of clustering up to 0.5. We then evaluate the number of \emph{MxSure} CIs that overlap with the true estimate with the default CI method and clustered bootstrapping CIs.
 
 \section*{Data availability}
-The metagenomic sequencing reads from The Baby Biome study are available from the ENA under the accession number \href{http://www.ebi.ac.uk/ena/data/view/ERP115334}{ERP115334}. Accessions for the genomes are available from the original publication (supplementary data 1) \cite{chaguza_withinhost_2020}. The \textit{S. pneumoniae} data (phylogenetic tree) and all pairwise-SNP comparisons and simulated datasets are available on the manuscript GitHub \cite{zunairkhurram_zunairkhm_2026}.
+The metagenomic sequencing reads from The Baby Biome study are available from the ENA under the accession number \href{http://www.ebi.ac.uk/ena/data/view/ERP115334}{ERP115334}. Accessions for the genomes are available from the original publication (Supplementary Data 1) \cite{chaguza_withinhost_2020}. The \textit{S. pneumoniae} data (phylogenetic tree) and all pairwise-SNP comparisons and simulated datasets are available on the manuscript GitHub \cite{zunairkhurram_zunairkhm_2026a}.
 
 \section*{Code availability}
-\emph{MxSure} is made freely available under an MIT licence at \url{https://github.com/ZunairKhm/mxsure}. Supplementary code used to generate the analysis and figures in this article is available via GitHub at \url{https://github.com/ZunairKhm/mxsure_manuscript}.
+\emph{MxSure} is made freely available under an MIT licence at \url{https://github.com/ZunairKhm/mxsure}. Supplementary code used to generate the analysis and figures in this article is available via GitHub \cite{zunairkhurram_zunairkhm_2026a}.
 
 \section*{Acknowledgements}
 Funding was provided by the Wellcome Trust (grant no. 227438/Z/23/Z to AEZ), the Australian Research Council (grant no. DE240100316 to G.T.-H.), the National Health and Medical Research Council (grant no. GNT2025515 to G.T.-H. and GNT2043549 to M.R.D.) and the The University of Melbourne, School of Mathematics \& Statistics to ZK.
 
 \section*{References}
 
-\bibliographystyle{natbib}%%%%natbib.sty
+% \bibliographystyle{natbib} % style is set by the class (zHenriquesLab-StyleBib)%%%%natbib.sty
 \bibliography{refs}%%%refs.bib
 
-\section*{Supplementary Figures}
-\beginsupplement
+% \section*{Supplementary Figures}
+% \beginsupplement
+
+% % \begin{figure*}[h]
+% % \includegraphics[width=\textwidth]{figureS1.pdf}
+% % \caption{Results of phylogenetic-based simulation analysis for substitution rates 1, 5, and 10 SNPs/year with 0.5, 0.7, and 0.9 proportion of related data. Plots on the left show the error rate comparing \emph{MxSure} estimates to the true rate for 100 simulations at each parameter combination. The middle plots show the proportion of simulations from which \emph{MxSure} estimated a 95\% confidence intervals that overlapped with the true rate for each parameter combination simulated. Plots on the right show an example of the datasets simulated with proportion of related data equal to 0.5 for each rate with related SNP distances in green and unrelated in orange.}
+% % \label{simulation_ci_phylo}
+% % \end{figure*}
+
+
+
+
 
 % \begin{figure*}[h]
-% \includegraphics[width=\textwidth]{figureS1.png}
-% \caption{Results of phylogenetic-based simulation analysis for substitution rates 1, 5, and 10 SNPs/year with 0.5, 0.7, and 0.9 proportion of related data. Plots on the left show the error rate comparing \emph{MxSure} estimates to the true rate for 100 simulations at each parameter combination. The middle plots show the proportion of simulations from which \emph{MxSure} estimated a 95\% confidence intervals that overlapped with the true rate for each parameter combination simulated. Plots on the right show an example of the datasets simulated with proportion of related data equal to 0.5 for each rate with related SNP distances in green and unrelated in orange.}
+% \includegraphics[width=\textwidth]{figureS1.pdf}
+% \caption{\emph{MxSure} substitution rate estimates and 95\% CIs for all species in the Baby Biome dataset that had at least 30 pairwise SNP comparisons produced from StrainPhlan. Error bars that extend beyond the bounds of the graph had lower bounds of the CIs equal to 0. Ordered from most to least longitudinal data and coloured by phylum.}
+% \label{babybiome_strainphlan_rates}
+% \end{figure*}
+
+% \begin{figure*}[h]
+% \includegraphics[width=\textwidth]{figureS2.pdf}
+% \caption{\emph{MxSure} substitution rate estimates and 95\% CIs for the subset of data analysed using inStrain (all within-host and 25\% of unrelated comparisons for \textit{E. coli}, \textit{E. faecalis}, and \textit{B. longum}. Error bars that extend beyond the bounds of the graph had lower bounds of the CIs equal to 0. Ordered from most to least longitudinal data and coloured by phylum.}
+% \label{babybiome_instrain_rates}
+% \end{figure*}
+
+% \begin{figure*}[h]
+% \includegraphics[width=\textwidth]{figureS3.pdf}
+% \caption{A) Results of phylogenetic-based simulation analysis for substitution rates 1, 5, and 10 SNPs/year with 0.5, 0.7, and 0.9 proportion of related data. Here, the simulated within-host evolutionary rate differs from the between-host rate. Plots on the left show the error rate comparing \emph{MxSure}, LSD2, and BactDating estimates (with both a strict and relaxed gamma clock) to the true rate for 100 simulations at each parameter combination. The plots on the right show the proportion of simulations from which \emph{MxSure}, LSD2, and BactDating estimated 95\% confidence intervals overlapped with the true rate for each parameter combination simulated. All simulations in which \emph{MxSure} fails the date randomisation test are excluded shown with the number that do pass shown in each plot. B) Results of the same phylogenetic-based simulation analysis but with no temporal signal in long term evolutionary history (prior to sampling), for a substitution rate of 5 SNPs/year with 0.5, 0.7, and 0.9 proportion of related data.}
 % \label{simulation_ci_phylo}
 % \end{figure*}
 
 
 
-
-
-\begin{figure*}[h]
-\includegraphics[width=\textwidth]{figureS1.png}
-\caption{\emph{MxSure} substitution rate estimates and 95\% CIs for all species in the Baby Biome dataset that had at least 30 pairwise SNP comparisons produced from StrainPhlan. Error bars that extend beyond the bounds of the graph had lower bounds of the CIs equal to 0. Ordered from most to least longitudinal data and coloured by phylum.}
-\label{babybiome_strainphlan_rates}
-\end{figure*}
-
-\begin{figure*}[h]
-\includegraphics[width=\textwidth]{figureS2.png}
-\caption{\emph{MxSure} substitution rate estimates and 95\% CIs for the subset of data analysed using inStrain (all within-host and 25\% of unrelated comparisons for \textit{E. coli}, \textit{E. faecalis}, and \textit{B. longum}. Error bars that extend beyond the bounds of the graph had lower bounds of the CIs equal to 0. Ordered from most to least longitudinal data and coloured by phylum.}
-\label{babybiome_instrain_rates}
-\end{figure*}
-
-\begin{figure*}[h]
-\includegraphics[width=\textwidth]{figureS3.png}
-\caption{A) Results of phylogenetic-based simulation analysis for substitution rates 1, 5, and 10 SNPs/year with 0.5, 0.7, and 0.9 proportion of related data. Here, the simulated within-host evolutionary rate differs from the between-host rate. Plots on the left show the error rate comparing \emph{MxSure}, LSD2, and BactDating estimates (with both a strict and relaxed gamma clock) to the true rate for 100 simulations at each parameter combination. The plots on the right show the proportion of simulations from which \emph{MxSure}, LSD2, and BactDating estimated 95\% confidence intervals overlapped with the true rate for each parameter combination simulated. All simulations in which \emph{MxSure} fails the date randomisation test are excluded shown with the number that do pass shown in each plot. B) Results of the same phylogenetic-based simulation analysis but with no temporal signal in long term evolutionary history (prior to sampling), for a substitution rate of 5 SNPs/year with 0.5, 0.7, and 0.9 proportion of related data.}
-\label{simulation_ci_phylo}
-\end{figure*}
-
-
-
-\begin{figure*}[h]
-    \includegraphics[width=\textwidth]{figureS4.png}
-    \caption{False positive rates for thresholds produced from \emph{MxSure}, and the Youden method for 100 phylogenetic-based simulated datasets with either 1, 5, or 10 SNPs/year and proportions of related data equal to 0.5, 0.7, or 0.9. 100 simulated datasets were produced for each parameter. \emph{MxSure} thresholds from simulations that do not pass the date randomisation test are excluded with the number that do pass shown on the right.}
-    \label{simulation_thresh_phylo}
-\end{figure*}
-
-%\begin{figure*}[h]
-%\includegraphics[width=\textwidth]%{babybiome_strainphlan_thresh.png}
-%\caption{Estimated false positive rates of the SNP thresholds produced from the Youden method (blue), \emph{MxSure} (green), and a 99.99\% average nucleotide identity threshold (red) for the species from the StrainPhlan aligned Baby Biome dataset that passed the date randomisation test. These were estimated by assessing the proportion of the distant dataset, pairwise SNP comparisons of these species from infants in different hospitals, which is unlikely to contain any shared strains.}
-%\label{babybiome_strainphlan_thresh}
-%\end{figure*}
-
-%\begin{figure*}[h]
-%\includegraphics[width=\textwidth]{babybiome_instrain_thresh.png}
-%\caption{Estimated false positive rates of the SNP thresholds produced from the Youden method (blue), \emph{MxSure} (green), and a 99.99\% average nucleotide identity threshold (red) for the three species from the inStrain aligned Baby Biome dataset. These were estimated by assessing the proportion of the distant dataset, pairwise SNP comparisons of these species from infants in different hospitals, which is unlikely to contain any shared strains.}
-%\label{babybiome_instrain_thresh}
-%\end{figure*}
-
 % \begin{figure*}[h]
-% \includegraphics[width=\textwidth]{figureS5.png}
-% \caption{Results of phylogenetic-based simulation analysis, with no temporal signal in long term evolutionary history, for substitution rate of 5 SNPs/year with 0.5, 0.7, and 0.9 proportion of related data. Plots on the left
-% show the error rate comparing \emph{MxSure}, LSD2, and BactDating estimates (with both a strict and relaxed gamma clock) to the true rate for 100 simulations at each parameter
-% combination. The plots on the right show the proportion of simulations from which \emph{MxSure}, LSD2, and BactDating estimated a 95\% confidence intervals that overlapped with
-% the true rate for each parameter combination simulated. All simulations in which \emph{MxSure} fails the date randomisation test are excluded shown with the number that do pass
-% shown in each plot.}
-% \label{simulation_ci_phylo_nolongtemp}
+%     \includegraphics[width=\textwidth]{figureS4.pdf}
+%     \caption{False positive rates for thresholds produced from \emph{MxSure}, and the Youden method for 100 phylogenetic-based simulated datasets with either 1, 5, or 10 SNPs/year and proportions of related data equal to 0.5, 0.7, or 0.9. 100 simulated datasets were produced for each parameter. \emph{MxSure} thresholds from simulations that do not pass the date randomisation test are excluded with the number that do pass shown on the right.}
+%     \label{simulation_thresh_phylo}
 % \end{figure*}
 
-\begin{figure*}[h]
-\includegraphics[width=\textwidth]{figureS5.png}
-\caption{Results of phylogenetic-based simulation analysis with an increasing level of coverage of a 100,000 basepair genome, for a substitution rate of 5 SNPs/year with 0.9 proportion of related data. Plots on the left show the error rate of the MxSure substitution rate estimate for 100 simulations at each parameter combination. The plot on the right shows the proportion of simulations from which MxSure estimated 95\% confidence intervals that overlapped with the true rate for each parameter combination simulated, with the dashed line showing the ideal proportion. All simulations in which \textit{MxSure} fails the date randomisation test are excluded shown with the number that do pass shown in the left plot.}
-\label{simulation_ci_phylo_coverage}
-\end{figure*}
+% %\begin{figure*}[h]
+% %\includegraphics[width=\textwidth]%{babybiome_strainphlan_thresh.pdf}
+% %\caption{Estimated false positive rates of the SNP thresholds produced from the Youden method (blue), \emph{MxSure} (green), and a 99.99\% average nucleotide identity threshold (red) for the species from the StrainPhlan aligned Baby Biome dataset that passed the date randomisation test. These were estimated by assessing the proportion of the distant dataset, pairwise SNP comparisons of these species from infants in different hospitals, which is unlikely to contain any shared strains.}
+% %\label{babybiome_strainphlan_thresh}
+% %\end{figure*}
 
-\begin{figure*}[h]
-\includegraphics[width=\textwidth]{figureS6.png}
-\caption{Results of phylogenetic-based simulation analysis with an increasing level of clustering between genomes, for substitution rate of 5 SNPs/year with 0.9 proportion of related data. 100 simulations are evaluated per parameter combination. Here clustering indicates the chance that each new tip added to the simulation is added to an existing cluster such that a clustering level of 0 would have all samples on a 2 tip cluster and a clustering level of 1 would have all tips on the same cluster of genomes. The left plot shows the proportion of simulations from which MxSure estimated a 95\% confidence intervals that overlapped with the true rate for each parameter combination simulated, with the dashed line showing the ideal proportion. This shows the results from the default pairwise sampling approach and the clustered bootstrapping approach, which samples each genome cluster.  The middle plot shows the distribution of the number of genome clusters in each simulation. Plots on the right show examples of simulated trees at each level of clustering with each cluster of genomes being coloured differently and the number of clusters shown.}
-\label{simulation_ci_phylo_clustering}
-\end{figure*}
+% %\begin{figure*}[h]
+% %\includegraphics[width=\textwidth]{babybiome_instrain_thresh.pdf}
+% %\caption{Estimated false positive rates of the SNP thresholds produced from the Youden method (blue), \emph{MxSure} (green), and a 99.99\% average nucleotide identity threshold (red) for the three species from the inStrain aligned Baby Biome dataset. These were estimated by assessing the proportion of the distant dataset, pairwise SNP comparisons of these species from infants in different hospitals, which is unlikely to contain any shared strains.}
+% %\label{babybiome_instrain_thresh}
+% %\end{figure*}
 
-\begin{figure*}[h]
-\includegraphics[width=\textwidth]{figureS7.png}
-\caption{Results of SNP distance-based simulation analysis for substitution rates 1, 5, and 10 SNPs/year with 0.5, 0.7, and 0.9 proportion of related data produced without time signal. SNP distances were produced with a time difference of 0.5 years and then sampling times were replaced after. Plots on the left show the error rate comparing \emph{MxSure} estimates to the true rate for 100 simulations at each parameter combination. The bar plots show the proportion of simulations from which \emph{MxSure} estimated a 95\% confidence intervals that overlapped with the true rate for each parameter combination simulated (in green) and the proportion of simulations from which failed the date randomisation test (in red). Plots on the right show an example of the datasets simulated with proportion of related data equal to 0.5 for each rate with related SNP distances in green and unrelated in orange.}
-\label{simulation_ci_notime}
-\end{figure*}
+% % \begin{figure*}[h]
+% % \includegraphics[width=\textwidth]{figureS5.pdf}
+% % \caption{Results of phylogenetic-based simulation analysis, with no temporal signal in long term evolutionary history, for substitution rate of 5 SNPs/year with 0.5, 0.7, and 0.9 proportion of related data. Plots on the left
+% % show the error rate comparing \emph{MxSure}, LSD2, and BactDating estimates (with both a strict and relaxed gamma clock) to the true rate for 100 simulations at each parameter
+% % combination. The plots on the right show the proportion of simulations from which \emph{MxSure}, LSD2, and BactDating estimated a 95\% confidence intervals that overlapped with
+% % the true rate for each parameter combination simulated. All simulations in which \emph{MxSure} fails the date randomisation test are excluded shown with the number that do pass
+% % shown in each plot.}
+% % \label{simulation_ci_phylo_nolongtemp}
+% % \end{figure*}
+
+% \begin{figure*}[h]
+% \includegraphics[width=\textwidth]{figureS5.pdf}
+% \caption{Results of phylogenetic-based simulation analysis with an increasing level of coverage of a 100,000 basepair genome, for a substitution rate of 5 SNPs/year with 0.9 proportion of related data. Plots on the left show the error rate of the MxSure substitution rate estimate for 100 simulations at each parameter combination. The plot on the right shows the proportion of simulations from which MxSure estimated 95\% confidence intervals that overlapped with the true rate for each parameter combination simulated, with the dashed line showing the ideal proportion. All simulations in which \textit{MxSure} fails the date randomisation test are excluded shown with the number that do pass shown in the left plot.}
+% \label{simulation_ci_phylo_coverage}
+% \end{figure*}
+
+% \begin{figure*}[h]
+% \includegraphics[width=\textwidth]{figureS6.pdf}
+% \caption{Results of phylogenetic-based simulation analysis with an increasing level of clustering between genomes, for substitution rate of 5 SNPs/year with 0.9 proportion of related data. 100 simulations are evaluated per parameter combination. Here clustering indicates the chance that each new tip added to the simulation is added to an existing cluster such that a clustering level of 0 would have all samples on a 2 tip cluster and a clustering level of 1 would have all tips on the same cluster of genomes. The left plot shows the proportion of simulations from which MxSure estimated a 95\% confidence intervals that overlapped with the true rate for each parameter combination simulated, with the dashed line showing the ideal proportion. This shows the results from the default pairwise sampling approach and the clustered bootstrapping approach, which samples each genome cluster.  The middle plot shows the distribution of the number of genome clusters in each simulation. Plots on the right show examples of simulated trees at each level of clustering with each cluster of genomes being coloured differently and the number of clusters shown.}
+% \label{simulation_ci_phylo_clustering}
+% \end{figure*}
+
+% \begin{figure*}[h]
+% \includegraphics[width=\textwidth]{figureS7.pdf}
+% \caption{Results of SNP distance-based simulation analysis for substitution rates 1, 5, and 10 SNPs/year with 0.5, 0.7, and 0.9 proportion of related data produced without time signal. SNP distances were produced with a time difference of 0.5 years and then sampling times were replaced after. Plots on the left show the error rate comparing \emph{MxSure} estimates to the true rate for 100 simulations at each parameter combination. The bar plots show the proportion of simulations from which \emph{MxSure} estimated a 95\% confidence intervals that overlapped with the true rate for each parameter combination simulated (in green) and the proportion of simulations from which failed the date randomisation test (in red). Plots on the right show an example of the datasets simulated with proportion of related data equal to 0.5 for each rate with related SNP distances in green and unrelated in orange.}
+% \label{simulation_ci_notime}
+% \end{figure*}
 
 
 

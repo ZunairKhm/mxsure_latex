@@ -22,8 +22,8 @@
 \DeclareOption{rmabstract}{\bfabstractfalse}
 \newif\ifbibskip        \bibskipfalse
 \DeclareOption{bibskip}{\bibskiptrue}
-\newif\ifwatermark        \watermarkfalse
-\DeclareOption{watermark}{\watermarktrue}
+% \newif\ifwatermark        \watermarkfalse
+% \DeclareOption{watermark}{\watermarktrue}
 
 \DeclareOption{draft}{\PassOptionsToClass{draft}{article}}
 \DeclareOption{times}{\@timestrue}
@@ -47,9 +47,9 @@
 \RequirePackage[latin1,utf8]{inputenc}
 \RequirePackage[english]{babel}
 \RequirePackage{lmodern}
-\RequirePackage{siunitx}
+%\RequirePackage{siunitx}
 \RequirePackage{textgreek}
-\RequirePackage{cleveref}
+% \RequirePackage{cleveref} % must load after hyperref (see below)
 \RequirePackage{gensymb}
 \RequirePackage{textcomp}
 \RequirePackage[version=4]{mhchem}
@@ -261,12 +261,12 @@
 \captionsetup*{format=smallformat}
 
 % %% Watermark 
-\usepackage[printwatermark]{xwatermark}
-\AtBeginDocument{%
-  \ifwatermark%
-  \newwatermark[allpages,color=gray!20,angle=45,scale=3,xpos=0,ypos=0]{DRAFT}
-  \fi
-}
+% \usepackage[printwatermark]{xwatermark}
+% \AtBeginDocument{%
+%   \ifwatermark%
+%   \newwatermark[allpages,color=gray!20,angle=45,scale=3,xpos=0,ypos=0]{DRAFT}
+%   \fi
+% }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Henriques lab parts adapted from PNAS - END %%
@@ -392,8 +392,8 @@
 \twocolumn \sloppy \flushbottom
 
 %% Units
-\DeclareSIUnit\molar{\mole\per\cubic\deci\metre}
-\DeclareSIUnit\Molar{\textsc{m}}
+%\DeclareSIUnit\molar{\mole\per\cubic\deci\metre}
+%\DeclareSIUnit\Molar{\textsc{m}}
 
 
 %% Allows to enter BIOGRAPHY leaving place for picture
